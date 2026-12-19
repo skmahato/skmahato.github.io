@@ -1,87 +1,77 @@
-import { about } from '../data/portfolio';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { about, education, skills, learning } from '../data/portfolio';
+import Section, { Reveal, card } from './Section';
 
-export default function About({ isDark }) {
-  const ref = useScrollReveal();
+const chip =
+  'text-xs px-2 py-1 rounded-md border border-dark-200 bg-dark-50 text-dark-700 dark:border-dark-700 dark:bg-dark-800/60 dark:text-dark-200';
+const heading = 'text-xs font-semibold uppercase tracking-wider mb-2 text-dark-500 dark:text-dark-400';
 
+export default function About() {
   return (
-    <section id="about" className="py-24 px-6">
-      <div ref={ref} className="fade-in-section max-w-4xl mx-auto">
-        <SectionLabel isDark={isDark}>About</SectionLabel>
-        <h2
-          className={`text-3xl sm:text-4xl font-bold mb-8 ${
-            isDark ? 'text-dark-50' : 'text-dark-900'
-          }`}
-        >
-          Engineer first. Product thinker always.
-        </h2>
-
-        <div className="space-y-5 mb-10">
-          {about.paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className={`text-base leading-relaxed ${
-                isDark ? 'text-dark-400' : 'text-dark-600'
-              }`}
-            >
-              {p}
-            </p>
-          ))}
-        </div>
-
-        {/* Highlights */}
-        <div
-          className={`rounded-xl border p-6 ${
-            isDark ? 'border-dark-800 bg-dark-900/50' : 'border-dark-200 bg-dark-50'
-          }`}
-        >
-          <h3
-            className={`text-sm font-semibold uppercase tracking-wider mb-4 ${
-              isDark ? 'text-accent-500' : 'text-accent-600'
-            }`}
-          >
-            What I bring to the table
-          </h3>
-          <ul className="space-y-3">
-            {about.highlights.map((item, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <svg
-                  className="w-5 h-5 mt-0.5 text-emerald-500 shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span
-                  className={`text-sm ${
-                    isDark ? 'text-dark-300' : 'text-dark-700'
-                  }`}
-                >
-                  {item}
-                </span>
-              </li>
+    <Section id="about" label="About" title="I build things, ship them, and stand behind them.">
+      <div className="grid lg:grid-cols-5 gap-10">
+        <div className="lg:col-span-3">
+          <Reveal className="space-y-5">
+            {about.paragraphs.map((p) => (
+              <p key={p} className="text-base leading-relaxed text-dark-600 dark:text-dark-300">
+                {p}
+              </p>
+            ))}
+          </Reveal>
+          <ul className="grid sm:grid-cols-2 gap-4 mt-10">
+            {about.strengths.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={i * 60} className={`p-5 ${card}`}>
+                <p className="font-mono text-xs mb-2 text-accent-700 dark:text-accent-500">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 className="font-semibold mb-1.5 text-dark-900 dark:text-dark-100">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-dark-600 dark:text-dark-400">{s.body}</p>
+              </Reveal>
             ))}
           </ul>
         </div>
-      </div>
-    </section>
-  );
-}
 
-export function SectionLabel({ isDark, children }) {
-  return (
-    <p
-      className={`text-sm font-mono font-medium uppercase tracking-widest mb-3 ${
-        isDark ? 'text-accent-500' : 'text-accent-600'
-      }`}
-    >
-      {children}
-    </p>
+        <Reveal className={`lg:col-span-2 p-6 space-y-6 self-start ${card}`} delay={100}>
+          <div id="skills">
+            <h3 className="text-sm font-mono font-medium uppercase tracking-widest mb-4 text-accent-700 dark:text-accent-500">
+              Skills
+            </h3>
+            <dl className="space-y-4">
+              {Object.entries(skills).map(([category, items]) => (
+                <div key={category}>
+                  <dt className={heading}>{category}</dt>
+                  <dd className="flex flex-wrap gap-1.5">
+                    {items.map((item) => (
+                      <span key={item} className={chip}>
+                        {item}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+              <div>
+                <dt className={heading}>Currently learning</dt>
+                <dd className="text-sm text-dark-700 dark:text-dark-300">{learning.join(' · ')}</dd>
+              </div>
+            </dl>
+          </div>
+          <hr className="border-dark-200 dark:border-dark-800" />
+          <div>
+            <h3 className={heading}>Education</h3>
+            <p className="text-sm font-semibold text-dark-900 dark:text-dark-100">{education.degree}</p>
+            <p className="text-sm text-dark-600 dark:text-dark-400">{education.school}</p>
+            <p className="text-xs font-mono mt-1 text-dark-500">{education.period}</p>
+          </div>
+          <div>
+            <h3 className={heading}>Recognition</h3>
+            <p className="text-sm text-dark-700 dark:text-dark-300">{education.award}</p>
+          </div>
+          <div>
+            <h3 className={heading}>Languages</h3>
+            <p className="text-sm text-dark-700 dark:text-dark-300">{education.languages.join(' · ')}</p>
+          </div>
+        </Reveal>
+      </div>
+
+    </Section>
   );
 }

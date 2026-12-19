@@ -1,17 +1,22 @@
 import { useState, useEffect } from 'react';
 
 export function useDarkMode() {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    return saved ? saved === 'dark' : true;
-  });
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains('dark')
+  );
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(isDark ? 'dark' : 'light');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    root.style.colorScheme = isDark ? 'dark' : 'light';
   }, [isDark]);
 
-  return [isDark, () => setIsDark((prev) => !prev)];
+  const toggle = () =>
+    setIsDark((prev) => {
+      localStorage.setItem('theme', prev ? 'light' : 'dark');
+      return !prev;
+    });
+
+  return [isDark, toggle];
 }
