@@ -2,7 +2,7 @@
 
 Personal portfolio of Sourav Kumar Mahato, built with React 19, Vite and Tailwind CSS v4.
 
-Live: https://skmahato.github.io/portfolio
+Live: https://skmahato.github.io
 
 ## Develop
 
